@@ -16,7 +16,7 @@ import bs_utils
 bs_utils.require_credentials()
 USERNAME = bs_utils.USERNAME
 ACCESS_KEY = bs_utils.ACCESS_KEY
-APP_ID = "bs://b732a3279d6bbe6cb42272daf96b08ceda3b19c3"
+APP_ID = "bs://547661b31ab692c4559e2048ea6daec43db1bbc7"
 
 
 
