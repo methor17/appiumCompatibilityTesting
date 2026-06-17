@@ -9,6 +9,7 @@ import traceback
 import time
 
 
+
 import bs_utils
 
 # Script debug single-device. Kredensial dari environment variable.
@@ -16,6 +17,7 @@ bs_utils.require_credentials()
 USERNAME = bs_utils.USERNAME
 ACCESS_KEY = bs_utils.ACCESS_KEY
 APP_ID = "bs://b732a3279d6bbe6cb42272daf96b08ceda3b19c3"
+
 
 
 def handle_notification_permission(driver):
@@ -66,6 +68,30 @@ def handle_notification_permission(driver):
             except:
                 print("Notification permission not displayed")
 
+def handle_location_accuracy_popup(driver):
+    try:
+        wait = WebDriverWait(driver, 5)
+
+        # Pilih "Turn on"
+        turn_on = wait.until(lambda d: d.find_element(
+            AppiumBy.ANDROID_UIAUTOMATOR,
+            'new UiSelector().textContains("Turn on")'
+        ))
+        turn_on.click()
+        print("Location Accuracy popup: Turn on clicked")
+
+    except:
+        try:
+            # Kalau mau skip, klik "No thanks"
+            no_thanks = driver.find_element(
+                AppiumBy.ANDROID_UIAUTOMATOR,
+                'new UiSelector().textContains("No thanks")'
+            )
+            no_thanks.click()
+            print("Location Accuracy popup: No thanks clicked")
+        except:
+            print("Location Accuracy popup not found")
+
 
 def run_test(device_name, platform_version):
 
@@ -104,45 +130,14 @@ def run_test(device_name, platform_version):
         wait = WebDriverWait(driver, 90)
 
         print("Waiting app launch...")
-        time.sleep(30)
+        time.sleep(10)
 
         handle_notification_permission(driver)
-        handle_notification_permission(driver)
+        handle_location_accuracy_popup(driver)
 
         print("Waiting page ready...")
         time.sleep(10)
 
-        print("====================================")
-        print("DEBUGGING BEFORE USERNAME")
-        print("====================================")
-
-        try:
-            print("Current Activity:")
-            print(driver.current_activity)
-        except:
-            pass
-
-        try:
-            driver.save_screenshot(
-                f"before_username_{device_name.replace(' ','_')}.png"
-            )
-            print("Screenshot saved")
-        except Exception as screenshot_error:
-            print(f"Screenshot Error: {screenshot_error}")
-
-        try:
-            with open(
-                f"before_username_{device_name.replace(' ','_')}.xml",
-                "w",
-                encoding="utf-8"
-            ) as f:
-                f.write(driver.page_source)
-
-            print("Page source saved")
-        except Exception as source_error:
-            print(f"Page Source Error: {source_error}")
-
-        print("Searching Username...")
 
         # Input Username
         username = wait.until(
@@ -237,7 +232,7 @@ def run_test(device_name, platform_version):
 
 
 devices = [
-    ("Google Pixel 8", "14.0")
+    ("Oneplus 11R", "13.0")
 ]
 
 with ThreadPoolExecutor(max_workers=len(devices)) as executor:
