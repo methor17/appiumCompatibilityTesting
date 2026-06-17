@@ -9,9 +9,15 @@ import traceback
 import time
 
 
-USERNAME = "anissaalyasyafir_ntPZLE"
-ACCESS_KEY = "p4UAd6tRxxP6iJpqVRPX"
-APP_ID = "bs://547661b31ab692c4559e2048ea6daec43db1bbc7"
+
+import bs_utils
+
+# Script debug single-device. Kredensial dari environment variable.
+bs_utils.require_credentials()
+USERNAME = bs_utils.USERNAME
+ACCESS_KEY = bs_utils.ACCESS_KEY
+APP_ID = "bs://b732a3279d6bbe6cb42272daf96b08ceda3b19c3"
+
 
 
 def handle_notification_permission(driver):
@@ -106,8 +112,8 @@ def run_test(device_name, platform_version):
         options.set_capability("bstack:options", {
             "userName": USERNAME,
             "accessKey": ACCESS_KEY,
-            "projectName": "Mobile Demo",
-            "buildName": "Build Test",
+            "projectName": bs_utils.PROJECT_NAME,
+            "buildName": bs_utils.BUILD_NAME,
             "sessionName": f"Login Test - {device_name}"
         })
 
